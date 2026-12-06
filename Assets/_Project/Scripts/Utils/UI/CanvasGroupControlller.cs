@@ -7,7 +7,7 @@ using UnityEngine;
 public class CanvasGroupControlller : MonoBehaviour
 {
     [SerializeField]private CanvasGroup _canvasGroup;
-    private bool _enabled = false;
+    public bool Enabled { get; private set; }
     private Tween _tween;
 
     private void Awake() => _canvasGroup ??= GetComponent<CanvasGroup>();
@@ -17,43 +17,50 @@ public class CanvasGroupControlller : MonoBehaviour
     [Button]
     public void Enable()
     {
-        if (_enabled || _canvasGroup == null) return;
+        if (Enabled || _canvasGroup == null) return;
 
         _canvasGroup.alpha = 1f;
         _canvasGroup.blocksRaycasts = true;
         _canvasGroup.interactable = true;
 
-        _enabled = true;
+        Enabled = true;
     }
     [Button]
     public void Disable()
     {
-        if (!_enabled || _canvasGroup == null) return;
+        if (!Enabled || _canvasGroup == null) return;
 
         _canvasGroup.alpha = 0f;
         _canvasGroup.blocksRaycasts = false;
         _canvasGroup.interactable = false;
 
-        _enabled = false;
+        Enabled = false;
+    }
+    public void SwitchCanvasGroupState()
+    {
+        if (Enabled)
+            Disable();
+        else
+            Enable();
     }
     public void Enable(float animationDuration = 0.5f)
     {
-        if( _enabled) return;
+        if(Enabled) return;
 
         _tween = _canvasGroup.DOFade(1, animationDuration);
         _canvasGroup.blocksRaycasts = true;
         _canvasGroup.interactable = true;
 
-        _enabled = true;
+        Enabled = true;
     }
     public void Disable(float animationDuration = 0.5f)
     {
-        if (!_enabled) return;
+        if (!Enabled) return;
 
         _tween = _canvasGroup.DOFade(0, animationDuration);
         _canvasGroup.blocksRaycasts = false;
         _canvasGroup.interactable = false;
 
-        _enabled = false;
+        Enabled = false;
     }
 }

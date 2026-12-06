@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(CanvasGroupControlller))]
 public class InventoryView : MonoBehaviour
 {
     [SerializeField] private InventorySlotView _inventorySlotViewPrefab;
