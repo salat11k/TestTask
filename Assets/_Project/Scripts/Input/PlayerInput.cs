@@ -16,15 +16,15 @@ public sealed class PlayerInput:IInput,IDisposable
         _inputMap.UI.Enable(); 
         _inputMap.Player.Enable();
 
-        _inputMap.Player.Interact.performed += Interacted;
+        _inputMap.Player.Interact.performed += Interact;
     }
-
     public void Dispose()
     {
-        _inputMap.Player.Interact.performed -= Interacted;
+        _inputMap.Player.Interact.performed -= Interact;
+
         _inputMap.Dispose();
     }
 
-    private void Interacted(InputAction.CallbackContext context) => OnInteracted?.Invoke();
+    private void Interact(InputAction.CallbackContext context) => OnInteracted?.Invoke();
 
 }

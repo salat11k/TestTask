@@ -3,27 +3,24 @@ using UnityEngine;
 public class Movement
 {
     private readonly Rigidbody _rigidbody;
+    private readonly Transform _orientation;
     private readonly float _speed;
 
     private Vector2 _direction;
 
-    public Movement(Rigidbody rigidbody, float speed)
+    public Movement(Rigidbody rigidbody, float speed, Transform orientation)
     {
-        if (rigidbody == null)
-        {
-            Debug.LogError("[ERR] -- Rigidbody is null!");
-            return;
-        }
-        if(speed <= 0)
-        {
-            Debug.LogError("[ERR] -- Move speed is less than zero or equal to zero!");
-            return;
-        }
-
         _rigidbody = rigidbody;
         _speed = speed;
+        _orientation = orientation;
     }
 
     public void SetDirection(Vector2 direction) => _direction = direction;
-    public void Move() => _rigidbody.linearVelocity = new Vector3(_direction.x,0,_direction.y) * _speed;
+    public void Move()
+    {
+        // Вычисляем направление игрока, в зависимотси от того, куда смотрит игрок
+        Vector3 moveDirection = _orientation.forward * _direction.y + _orientation.right * _direction.x;
+
+        _rigidbody.linearVelocity = new Vector3(moveDirection.x * _speed, _rigidbody.linearVelocity.y, moveDirection.z * _speed);
+    }
 }

@@ -5,6 +5,7 @@ using Zenject;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField,Min(0.1f)] private float _speed;
+    [SerializeField] private Transform _playeraOrientation;
 
     private Movement _movement;
     private IInput _input;
@@ -14,9 +15,13 @@ public class PlayerController : MonoBehaviour
     private void Construct(IInput input) => _input = input;
     private void Start()
     {
-        var rigidbody = GetComponent<Rigidbody>();
+        if(_playeraOrientation == null)
+        {
+            Debug.LogError("[ERR] --- Player orientation is null!");
+        }
 
-        _movement = new(rigidbody, _speed);
+        var rigidbody = GetComponent<Rigidbody>();
+        _movement = new(rigidbody, _speed,_playeraOrientation);
     }
     private void FixedUpdate()
     {
