@@ -303,6 +303,7 @@ GameObject:
   - component: {fileID: 233781606}
   - component: {fileID: 233781605}
   - component: {fileID: 233781604}
+  - component: {fileID: 233781607}
   m_Layer: 0
   m_Name: Point Light
   m_TagString: Untagged
@@ -412,13 +413,87 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 233781603}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.58693, y: 0.65, z: 4.001}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -951.4131, y: -539.35, z: 4.001}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1347935275}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &233781607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 233781603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70d7542c13323804ab6d22e324a1ac17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlinkingLight
+  _flickeringSpeed: 1
+  _flickeringOffest: 0
+  _flickeringScenario:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.0041656494
+      value: 0.002380371
+      inSlope: 5.2196336
+      outSlope: 5.2196336
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.106940866
+      value: 0.5388293
+      inSlope: Infinity
+      outSlope: Infinity
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4908879
+      value: 0.017186046
+      inSlope: 2.0202987
+      outSlope: 2.0202987
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.64311206
+      value: 0.8390794
+      inSlope: 0.013221264
+      outSlope: 0.013221264
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.7987566
+      value: 0.0028342009
+      inSlope: -0.20888233
+      outSlope: -0.20888233
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 4.955024
+      outSlope: 4.955024
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &293253091
 GameObject:
   m_ObjectHideFlags: 0
@@ -760,8 +835,9 @@ GameObject:
   - component: {fileID: 358689325}
   - component: {fileID: 358689324}
   - component: {fileID: 358689323}
-  m_Layer: 0
-  m_Name: Cube
+  - component: {fileID: 358689328}
+  m_Layer: 6
+  m_Name: LightSwitcher
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -781,50 +857,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightSwitcher
   _lightSources:
   - {fileID: 233781605}
-  _isFlickering: 1
-  _flickeringSpeed: 1
-  _flickeringScenario:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 2.4974055
-      outSlope: 2.4974055
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.13237178
-      value: 0.33058602
-      inSlope: -5.6727037
-      outSlope: -5.6727037
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.15189534
-      value: 0.060324997
-      inSlope: -6.3674216
-      outSlope: -6.3674216
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 1.1079706
-      outSlope: 1.1079706
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!65 &358689324
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -911,13 +943,40 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 358689322}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.17553, y: -0.04166, z: 1.48144}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -951.82446, y: -540.0417, z: 1.48144}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1347935275}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &358689328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 358689322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c59797fd70b0c294a827f936abfad581, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableComponent
+  _onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 358689323}
+        m_TargetAssemblyTypeName: LightSwitcher, Assembly-CSharp
+        m_MethodName: SwitchLightState
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -1824,6 +1883,11 @@ MonoBehaviour:
   AmplitudeGain: 1
   FrequencyGain: 0.5
   m_NoiseOffsets: {x: 0, y: 0, z: 0}
+--- !u!4 &1245597307 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 334316677151311274, guid: 9d0294d67b293394699adc199c00413e, type: 3}
+  m_PrefabInstance: {fileID: 3732495531757770479}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1347935274
 GameObject:
   m_ObjectHideFlags: 0
@@ -1854,6 +1918,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1692424007}
+  - {fileID: 358689327}
+  - {fileID: 233781606}
+  - {fileID: 1245597307}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1578796399
@@ -1950,7 +2017,7 @@ GameObject:
   - component: {fileID: 1692424003}
   - component: {fileID: 1692424002}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2583,15 +2650,15 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1347935275}
     m_Modifications:
     - target: {fileID: 334316677151311274, guid: 9d0294d67b293394699adc199c00413e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.566
+      value: -958.434
       objectReference: {fileID: 0}
     - target: {fileID: 334316677151311274, guid: 9d0294d67b293394699adc199c00413e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -540
       objectReference: {fileID: 0}
     - target: {fileID: 334316677151311274, guid: 9d0294d67b293394699adc199c00413e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2603,15 +2670,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 334316677151311274, guid: 9d0294d67b293394699adc199c00413e, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 334316677151311274, guid: 9d0294d67b293394699adc199c00413e, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 334316677151311274, guid: 9d0294d67b293394699adc199c00413e, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 334316677151311274, guid: 9d0294d67b293394699adc199c00413e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2642,6 +2709,3 @@ SceneRoots:
   - {fileID: 133843872}
   - {fileID: 1347935275}
   - {fileID: 855563455}
-  - {fileID: 3732495531757770479}
-  - {fileID: 358689327}
-  - {fileID: 233781606}
