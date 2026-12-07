@@ -17,6 +17,7 @@ public class GameAudioController :IEventReceiver<MusicVolumeChangedSignal>,IEven
             return;
         }
 
+        _mixer = mixer;
         _eventBus = eventBus;
         _eventBus.Register((IEventReceiver<MusicVolumeChangedSignal>)this);
         _eventBus.Register((IEventReceiver<SoundsVolumeChangedSignal>)this);

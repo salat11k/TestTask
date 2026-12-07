@@ -2,6 +2,7 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using Zenject;
 
 [RequireComponent(typeof(Slider))]
 public class VolumeSlider : MonoBehaviour
@@ -11,10 +12,14 @@ public class VolumeSlider : MonoBehaviour
     private Slider _slider;
     private EventBus _eventBus;
 
+    [Inject]
+    private void Construct(EventBus eventBus) => _eventBus = eventBus;
+
     private void Start()
     {
         _slider = GetComponent<Slider>();
         _slider.onValueChanged.AddListener(ChangeVolume);
+        _slider.value = 1;
     }
     private void OnDestroy()
     {

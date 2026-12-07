@@ -7,6 +7,7 @@ public class MainMenuController : MonoBehaviour
 {
     [SerializeField] private Button _playButton;
     [SerializeField] private Button _settingsButton;
+    [SerializeField] private Button _closeSettings;
 
     [SerializeField] private CanvasGroupControlller _settingsPanel;
 
@@ -20,10 +21,12 @@ public class MainMenuController : MonoBehaviour
     {
         _playButton.onClick.AddListener(async () => { await _sceneLoadService.LoadScene(Scenes.GAME); });
         _settingsButton.onClick.AddListener(() => _settingsPanel.SwitchCanvasGroupState());
+        _closeSettings.onClick.AddListener(() => _settingsPanel.SwitchCanvasGroupState());
     }
     private void OnDestroy()
     {
         _playButton.onClick.RemoveAllListeners();
+        _closeSettings.onClick.RemoveAllListeners();
         _settingsButton.onClick.RemoveAllListeners();
     }
 }

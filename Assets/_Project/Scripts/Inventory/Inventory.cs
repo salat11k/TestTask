@@ -51,6 +51,14 @@ public class Inventory
             return false;
     }
 
+    public string GetDescription(int id)
+    {
+        if (id < _inventorySlots.Length)
+            return _inventorySlots[id].ItemData?.Description;
+        else
+            return string.Empty;
+    }
+
     private bool HasEmptySlot() => _inventorySlots.Any(x => x.IsEmpty);
     private bool TryGetItemById(string id, out InventorySlot itemSlot)
     {

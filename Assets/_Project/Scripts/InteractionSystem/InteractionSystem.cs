@@ -29,10 +29,10 @@ public class InteractionSystem : MonoBehaviour
 
     private void CanInteract()
     {
-        Ray ray = new(transform.position, _rayDirection.forward);
+        Ray ray = new(_rayDirection.position, _rayDirection.forward);
         RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, _interactionDistance, _interactionLayer, QueryTriggerInteraction.UseGlobal))
+        if (Physics.Raycast(ray, out hit, _interactionDistance, _interactionLayer))
         {
             if (_currentObjectOfInteraction == hit.collider) return;
 
