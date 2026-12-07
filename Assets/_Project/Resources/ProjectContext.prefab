@@ -74,3 +74,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25349bd3fc3db0344b22eedadfa8458e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectInstaller
+  _loadingScreen: {fileID: 1796643496593529110, guid: 4c721db873036a747a24cac93c330dde, type: 3}
+  _audioMixer: {fileID: 24100000, guid: 463b5f69ca81e714388e986bc7806c01, type: 2}
