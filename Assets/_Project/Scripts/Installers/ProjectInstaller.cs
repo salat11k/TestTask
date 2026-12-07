@@ -10,6 +10,7 @@ public class ProjectInstaller : MonoInstaller
 
     public override void InstallBindings()
     {
+
         Container.Bind<EventBus>().FromNew().AsSingle().NonLazy();
 
         Container.Bind<AudioMixer>().FromInstance(_audioMixer).AsSingle().NonLazy();

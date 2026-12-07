@@ -3,23 +3,20 @@ using Zenject;
 
 public class InventoryItemComponent : MonoBehaviour
 {
-    [SerializeField] private ItemData _itemData;
-    private IInventoryPresenter _presenter;
+    [field:SerializeField] public ItemData ItemData { get; private set; }
+    private IInspectionSystemPresenter _presenter;
 
     [Inject]
-    private void Construct(IInventoryPresenter presenter) => _presenter = presenter;
+    private void Construct(IInspectionSystemPresenter presenter) => _presenter = presenter;
     private void Start()
     {
-        if(_itemData == null)
+        if(ItemData == null)
         {
             Debug.LogError($"[ERR][{nameof(gameObject)}] --- Item Data is null!");
+            enabled = false;
             return;
         }
     }
 
-    public void PickUp()
-    {
-        if (_presenter.TryAddItem(_itemData))
-            Destroy(gameObject);
-    }
+    public void PickUp() => _presenter.PickUpItem(this);
 }

@@ -281,6 +281,36 @@ public partial class @DefaultInput_Map: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""PickUpItem"",
+                    ""type"": ""Button"",
+                    ""id"": ""691dd14c-f32c-4f2c-96bd-5b581f1eb4be"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""LeaveItem"",
+                    ""type"": ""Button"",
+                    ""id"": ""0aa94173-25ac-493c-a078-faf1eb754d03"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""InspectionDelta"",
+                    ""type"": ""Value"",
+                    ""id"": ""2f0d7955-f2d3-443e-a80a-c0876b1e7ba6"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -314,6 +344,39 @@ public partial class @DefaultInput_Map: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""05b0da0e-8b87-4152-8999-8653d3829de2"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PickUpItem"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""72b036ff-3be8-4103-ac5a-3bf2e70547d3"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""LeaveItem"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""384376ef-b05c-4fa6-beca-6b6f906f460c"",
+                    ""path"": ""<Mouse>/delta"",
+                    ""interactions"": """",
+                    ""processors"": ""NormalizeVector2"",
+                    ""groups"": """",
+                    ""action"": ""InspectionDelta"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -392,6 +455,9 @@ public partial class @DefaultInput_Map: IInputActionCollection2, IDisposable
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Inventory = m_UI.FindAction("Inventory", throwIfNotFound: true);
         m_UI_Pause = m_UI.FindAction("Pause", throwIfNotFound: true);
+        m_UI_PickUpItem = m_UI.FindAction("PickUpItem", throwIfNotFound: true);
+        m_UI_LeaveItem = m_UI.FindAction("LeaveItem", throwIfNotFound: true);
+        m_UI_InspectionDelta = m_UI.FindAction("InspectionDelta", throwIfNotFound: true);
     }
 
     ~@DefaultInput_Map()
@@ -593,6 +659,9 @@ public partial class @DefaultInput_Map: IInputActionCollection2, IDisposable
     private List<IUIActions> m_UIActionsCallbackInterfaces = new List<IUIActions>();
     private readonly InputAction m_UI_Inventory;
     private readonly InputAction m_UI_Pause;
+    private readonly InputAction m_UI_PickUpItem;
+    private readonly InputAction m_UI_LeaveItem;
+    private readonly InputAction m_UI_InspectionDelta;
     /// <summary>
     /// Provides access to input actions defined in input action map "UI".
     /// </summary>
@@ -612,6 +681,18 @@ public partial class @DefaultInput_Map: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "UI/Pause".
         /// </summary>
         public InputAction @Pause => m_Wrapper.m_UI_Pause;
+        /// <summary>
+        /// Provides access to the underlying input action "UI/PickUpItem".
+        /// </summary>
+        public InputAction @PickUpItem => m_Wrapper.m_UI_PickUpItem;
+        /// <summary>
+        /// Provides access to the underlying input action "UI/LeaveItem".
+        /// </summary>
+        public InputAction @LeaveItem => m_Wrapper.m_UI_LeaveItem;
+        /// <summary>
+        /// Provides access to the underlying input action "UI/InspectionDelta".
+        /// </summary>
+        public InputAction @InspectionDelta => m_Wrapper.m_UI_InspectionDelta;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -644,6 +725,15 @@ public partial class @DefaultInput_Map: IInputActionCollection2, IDisposable
             @Pause.started += instance.OnPause;
             @Pause.performed += instance.OnPause;
             @Pause.canceled += instance.OnPause;
+            @PickUpItem.started += instance.OnPickUpItem;
+            @PickUpItem.performed += instance.OnPickUpItem;
+            @PickUpItem.canceled += instance.OnPickUpItem;
+            @LeaveItem.started += instance.OnLeaveItem;
+            @LeaveItem.performed += instance.OnLeaveItem;
+            @LeaveItem.canceled += instance.OnLeaveItem;
+            @InspectionDelta.started += instance.OnInspectionDelta;
+            @InspectionDelta.performed += instance.OnInspectionDelta;
+            @InspectionDelta.canceled += instance.OnInspectionDelta;
         }
 
         /// <summary>
@@ -661,6 +751,15 @@ public partial class @DefaultInput_Map: IInputActionCollection2, IDisposable
             @Pause.started -= instance.OnPause;
             @Pause.performed -= instance.OnPause;
             @Pause.canceled -= instance.OnPause;
+            @PickUpItem.started -= instance.OnPickUpItem;
+            @PickUpItem.performed -= instance.OnPickUpItem;
+            @PickUpItem.canceled -= instance.OnPickUpItem;
+            @LeaveItem.started -= instance.OnLeaveItem;
+            @LeaveItem.performed -= instance.OnLeaveItem;
+            @LeaveItem.canceled -= instance.OnLeaveItem;
+            @InspectionDelta.started -= instance.OnInspectionDelta;
+            @InspectionDelta.performed -= instance.OnInspectionDelta;
+            @InspectionDelta.canceled -= instance.OnInspectionDelta;
         }
 
         /// <summary>
@@ -809,5 +908,26 @@ public partial class @DefaultInput_Map: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnPause(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PickUpItem" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPickUpItem(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "LeaveItem" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnLeaveItem(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "InspectionDelta" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnInspectionDelta(InputAction.CallbackContext context);
     }
 }

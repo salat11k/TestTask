@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "CameraSettings", menuName = "Configs/CameraSettings")]
+[CreateAssetMenu(fileName = "CameraSettings", menuName = "Game/CameraSettings")]
 public class CameraSettings : ScriptableObject
 {
     [SerializeField,Min(0.1f)] private float _verticalSensitivity = 5;
