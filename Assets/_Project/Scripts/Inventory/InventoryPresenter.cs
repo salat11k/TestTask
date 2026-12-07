@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
+using Zenject;
 
-public class InventoryPresenter:IInventoryPresenter,IDisposable
+public class InventoryPresenter:IInventoryPresenter,IDisposable, IInitializable
 {
     private readonly Inventory _inventory;
     private readonly InventoryView _inventoryView;
@@ -27,6 +28,7 @@ public class InventoryPresenter:IInventoryPresenter,IDisposable
     public void Initialize()
     {
         _inventoryView.Initialize(_capacity);
+        _inventoryView.OnSlotViewClicked += GetDescription;
         _inventory.OnInventoryChanged += RefreshInventoryView;
 
         _inventory.Initialize();
@@ -34,6 +36,7 @@ public class InventoryPresenter:IInventoryPresenter,IDisposable
     public void Dispose()
     {
         _inventory.OnInventoryChanged -= RefreshInventoryView;
+        _inventoryView.OnSlotViewClicked -= GetDescription;
     }
 
 
@@ -41,4 +44,10 @@ public class InventoryPresenter:IInventoryPresenter,IDisposable
     public bool TryRemoveItem(string itemId) => _inventory.TryRemoveItem(itemId);
 
     private void RefreshInventoryView(IReadOnlyInventorySlot[] slots) => _inventoryView.RefreshSlots(slots);
+    private void GetDescription(int id)
+    {
+        string description = _inventory.GetDescription(id);
+        _inventoryView.UpdateDescription(description);
+    }
+
 }

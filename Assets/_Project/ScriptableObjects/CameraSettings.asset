@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba385cecf12c732409ab8559fa402805, type: 3}
   m_Name: CameraSettings
   m_EditorClassIdentifier: Assembly-CSharp::CameraSettings
-  _verticalSensitivity: 5
-  _horizontalSensitivity: 5
+  _verticalSensitivity: 7
+  _horizontalSensitivity: 7
   _invertY: 0

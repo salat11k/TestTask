@@ -1,10 +1,11 @@
 using DG.Tweening;
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class InventorySlotView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class InventorySlotView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,IPointerClickHandler
 {
     [SerializeField] private Image _itemIcon;
 
@@ -12,6 +13,8 @@ public class InventorySlotView : MonoBehaviour, IPointerEnterHandler, IPointerEx
     [SerializeField, Min(0.01f)] private float _animationDuration = 1f;
 
     private Tween _slotAnimationTween;
+
+    public event Action<InventorySlotView> OnClick;
 
     public void OnPointerEnter(PointerEventData eventData)
     {
@@ -39,5 +42,10 @@ public class InventorySlotView : MonoBehaviour, IPointerEnterHandler, IPointerEx
     {
         _itemIcon.sprite = null;
         _itemIcon.color = new Color(255, 255, 255, 0);
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        OnClick?.Invoke(this);
     }
 }
