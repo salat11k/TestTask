@@ -7,12 +7,16 @@ public class SoundPlayer : MonoBehaviour
 {
     [SerializeField] private SerializedDictionary<int, AudioClip> _soundsToPlay;
     [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private bool _playOnAwake = false;
 
     private void Start()
     {
         _audioSource ??= GetComponent<AudioSource>();
-        _audioSource.playOnAwake = false;
+        _audioSource.playOnAwake = _playOnAwake;
         _audioSource.loop = false;
+
+        if (_playOnAwake)
+            Play(0);
     }
 
     public void Play(int id)
