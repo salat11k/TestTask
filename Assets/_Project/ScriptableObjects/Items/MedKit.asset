@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f6a102af079ccbd4b9d98cfdc05c7180, type: 3}
-  m_Name: Key
+  m_Name: MedKit
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   <ID>k__BackingField: Key1
   <Name>k__BackingField: Key
-  <Description>k__BackingField: This key is need for door
-  <ObjectSprite>k__BackingField: {fileID: 21300000, guid: 005888ede18a58e4db8d069cfa3007cb, type: 3}
+  <Description>k__BackingField: MedKit you can use when your health is low
+  <ObjectSprite>k__BackingField: {fileID: 1142586732419344882, guid: c90835668af96b144a577810588600fc, type: 3}
